@@ -169,6 +169,7 @@ if (import.meta.env.DEV && render) {
         min-height: var(--_min-height);
       }
       &.stacked {
+        --_visual-ratio: 16 / 9;
         background-color: transparent;
         overflow: visible;
       }
@@ -183,6 +184,8 @@ if (import.meta.env.DEV && render) {
 
       .stacked > & {
         aspect-ratio: var(--_visual-ratio);
+        /* Lets the ratio hold; otherwise a square image props the box open. */
+        min-height: 0;
       }
 
       .cover > & {

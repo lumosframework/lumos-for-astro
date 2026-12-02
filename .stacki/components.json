@@ -38,7 +38,7 @@
       },
       "assets": {
         "image": {
-          "file": "src/assets/graphics/lumos-background.svg"
+          "file": "src/assets/images/placeholder.svg"
         }
       }
     },
@@ -100,11 +100,13 @@
         {
           "component": "src/components/media/Img.astro",
           "props": {
-            "slot": "column2"
+            "slot": "column2",
+            "width": 140,
+            "height": 140
           },
           "assets": {
             "src": {
-              "file": "src/assets/graphics/lumos-background.svg"
+              "file": "src/assets/images/placeholder.svg"
             }
           },
           "inherit": false
@@ -228,10 +230,13 @@
       ]
     },
     "src/components/media/Img.astro": {
-      "props": {},
+      "props": {
+        "width": 140,
+        "height": 140
+      },
       "assets": {
         "src": {
-          "file": "src/assets/graphics/lumos-background.svg"
+          "file": "src/assets/images/placeholder.svg"
         }
       }
     },
