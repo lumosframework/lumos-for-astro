@@ -18,14 +18,21 @@
         "variant=cover": {
           "assets": {
             "image": {
-              "file": "src/assets/graphics/lumos-background.svg"
+              "file": "src/assets/images/placeholder.svg"
+            }
+          }
+        },
+        "variant=default": {
+          "assets": {
+            "image": {
+              "file": "src/assets/images/placeholder.svg"
             }
           }
         },
         "variant=stacked": {
           "assets": {
             "image": {
-              "file": "src/assets/graphics/lumos-background.svg"
+              "file": "src/assets/images/placeholder.svg"
             }
           }
         }
