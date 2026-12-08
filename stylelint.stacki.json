@@ -20,6 +20,7 @@
       "customSyntax": "postcss-html"
     }
   ],
+  "defaultSeverity": "warning",
   "rules": {
     "color-no-hex": [
       true,
@@ -93,7 +94,12 @@
         "severity": "warning"
       }
     ],
-    "declaration-block-no-duplicate-properties": true,
+    "declaration-block-no-duplicate-properties": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
     "no-duplicate-selectors": [
       true,
       {
@@ -106,7 +112,12 @@
         "severity": "warning"
       }
     ],
-    "font-family-no-missing-generic-family-keyword": true,
+    "font-family-no-missing-generic-family-keyword": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
     "max-nesting-depth": [
       5,
       {

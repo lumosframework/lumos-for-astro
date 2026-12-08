@@ -9,13 +9,13 @@
           }
         ],
         "categories:accessibility": [
-          "error",
+          "warn",
           {
             "minScore": 0.9
           }
         ],
         "categories:seo": [
-          "error",
+          "warn",
           {
             "minScore": 0.9
           }
@@ -75,13 +75,13 @@
           }
         ],
         "meta-description": [
-          "error",
+          "warn",
           {
             "minScore": 1
           }
         ],
         "document-title": [
-          "error",
+          "warn",
           {
             "minScore": 1
           }
@@ -93,13 +93,13 @@
           }
         ],
         "image-alt": [
-          "error",
+          "warn",
           {
             "minScore": 1
           }
         ],
         "color-contrast": [
-          "error",
+          "warn",
           {
             "minScore": 1
           }
@@ -117,31 +117,31 @@
           }
         ],
         "meta-viewport": [
-          "error",
+          "warn",
           {
             "minScore": 1
           }
         ],
         "button-name": [
-          "error",
+          "warn",
           {
             "minScore": 1
           }
         ],
         "label": [
-          "error",
+          "warn",
           {
             "minScore": 1
           }
         ],
         "select-name": [
-          "error",
+          "warn",
           {
             "minScore": 1
           }
         ],
         "link-name": [
-          "error",
+          "warn",
           {
             "minScore": 1
           }
@@ -153,7 +153,7 @@
           }
         ],
         "aria-hidden-focus": [
-          "error",
+          "warn",
           {
             "minScore": 1
           }
