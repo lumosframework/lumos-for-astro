@@ -1,5 +1,5 @@
 {
-  "extends": [
-    "./stylelint.stacki.json"
-  ]
+  "extends": ["./stylelint.stacki.json"],
+  "plugins": ["./stylelint.lumos.mjs"],
+  "defaultSeverity": "warning"
 }

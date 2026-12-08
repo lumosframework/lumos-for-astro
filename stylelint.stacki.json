@@ -20,9 +20,8 @@
       "customSyntax": "postcss-html"
     }
   ],
-  "defaultSeverity": "warning",
   "rules": {
-    "color-no-hex": [
+    "lumos/no-hex-outside-swatches": [
       true,
       {
         "severity": "warning"
@@ -72,20 +71,28 @@
           "1px",
           "-1px",
           "/^-?(\\d+\\.?\\d*|\\.\\d+)em$/i",
-          "/^-?(0+\\.?0*|\\.0+)[a-z%]*$/i"
+          "/^-?(0+\\.?0*|\\.0+)[a-z%]*$/i",
+          "/^-?(\\d*\\.)?\\d+px$/i"
         ],
         "severity": "warning"
       }
     ],
-    "declaration-property-value-disallowed-list": [
+    "lumos/rem-instead-of-px": [
+      true,
       {
-        "/^(?!--|(border|outline)(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-width)?$)/i": [
-          "/(^|[\\s,(*\\/+])(?!-?1px(?![\\w.-]))[-+]?(\\d*\\.)?\\d+px(?![\\w-])/i"
-        ]
-      },
+        "severity": "warning"
+      }
+    ],
+    "lumos/border-width-variable": [
+      true,
       {
-        "severity": "warning",
-        "message": "px stays in variables (1px is fine)"
+        "severity": "warning"
+      }
+    ],
+    "lumos/theme-color-not-swatch": [
+      true,
+      {
+        "severity": "warning"
       }
     ],
     "declaration-no-important": [

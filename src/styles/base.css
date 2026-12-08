@@ -1,7 +1,6 @@
 /* Design tokens */
 :root {
   /* Swatches */
-  /* stylelint-disable color-no-hex -- swatches are where raw colours live */
   --light-100: #ffffff;
   --light-200: #ebebeb;
   --light-300: #d9d9d9;
@@ -9,7 +8,6 @@
   --dark-800: #2f2b2d;
   --dark-900: #1f1d1e;
   --brand-500: #c6fb50;
-  /* stylelint-enable color-no-hex */
   --brand-text: var(--dark-900);
 
   /* Typography primitives */
