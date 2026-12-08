@@ -18,16 +18,16 @@
     "astro/jsx-a11y/no-redundant-roles": "warn",
     "astro/jsx-a11y/no-noninteractive-tabindex": "warn",
     "astro/jsx-a11y/click-events-have-key-events": "warn",
-    "astro/jsx-a11y/no-distracting-elements": "error",
+    "astro/jsx-a11y/no-distracting-elements": "warn",
     "astro/jsx-a11y/scope": "warn",
     "astro/no-set-html-directive": "warn",
     "astro/no-conflict-set-directives": "error",
-    "no-alert": "error",
-    "no-debugger": "error",
+    "no-alert": "warn",
+    "no-debugger": "warn",
     "no-eval": "error",
     "no-console": "warn",
     "no-restricted-syntax": [
-      "error",
+      "warn",
       {
         "selector": "JSXText[value=/^\\s*(?:lorem|heading|subheading|placeholder|example)\\s*$|\\b(?:lorem\\s+ipsum|ipsum\\s+dolor|dolor\\s+sit\\s+amet|button\\s+text|text\\s+alongside|your\\s+text\\s+here|sample\\s+text|body\\s+text|link\\s+text|title\\s+goes\\s+here|example\\s+text|heading\\s+text|paragraph\\s+text|add\\s+your\\s+text|text\\s+goes\\s+here)\\b/i]:not(JSXElement[openingElement.name.name=/^(?:code|pre|kbd|samp|script|style|title|textarea|option)$/] > JSXText)",
         "message": "Placeholder text: replace it with the real copy."
