@@ -1,0 +1,176 @@
+{
+  "ci": {
+    "assert": {
+      "assertions": {
+        "categories:performance": [
+          "warn",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:accessibility": [
+          "warn",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:seo": [
+          "warn",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:best-practices": [
+          "warn",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "largest-contentful-paint": [
+          "warn",
+          {
+            "maxNumericValue": 2500
+          }
+        ],
+        "cumulative-layout-shift": [
+          "warn",
+          {
+            "maxNumericValue": 0.1
+          }
+        ],
+        "total-blocking-time": [
+          "warn",
+          {
+            "maxNumericValue": 200
+          }
+        ],
+        "total-byte-weight": [
+          "warn",
+          {
+            "maxNumericValue": 1600000
+          }
+        ],
+        "image-delivery-insight": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "font-display-insight": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "unused-javascript": [
+          "warn",
+          {
+            "maxLength": 0
+          }
+        ],
+        "third-parties-insight": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "meta-description": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "document-title": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "link-text": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "image-alt": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "color-contrast": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "is-crawlable": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "canonical": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "meta-viewport": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "button-name": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "label": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "select-name": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "link-name": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "heading-order": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "aria-hidden-focus": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "unsized-images": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ],
+        "lcp-discovery-insight": [
+          "warn",
+          {
+            "minScore": 1
+          }
+        ]
+      }
+    }
+  }
+}

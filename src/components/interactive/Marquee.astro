@@ -83,7 +83,7 @@ const locals = `--_count: ${count}`;
     {...rest}
   >
     <div class="marquee_viewport">
-      <div class="marquee_track">
+      <div class="marquee_track" data-allow-motion>
         <div class="marquee_panel">
           <Fragment set:html={items} />
         </div>
@@ -119,7 +119,10 @@ const locals = `--_count: ${count}`;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
     const setPlaying = (playing: boolean) => {
-      marquee.dataset.state = playing ? "playing" : "paused";
+      /* No state until it first runs, so a strip held still shows its start. */
+      if (playing || marquee.dataset.state) {
+        marquee.dataset.state = playing ? "playing" : "paused";
+      }
       toggle.setAttribute("aria-pressed", String(playing));
       toggle.setAttribute("aria-label", playing ? "Pause" : "Play");
     };
@@ -230,17 +233,12 @@ const locals = `--_count: ${count}`;
       }
     }
 
-    /* The reset collapses every animation to a moment, which would snap the
-       track to its end. It holds still instead, and runs its full length only
-       for someone who starts it themselves. */
+    /* The track opts out of the reduced-motion reset with `data-allow-motion`.
+       It holds still at its start, and runs only for someone who starts it
+       themselves. */
     @media (prefers-reduced-motion: reduce) {
-      .marquee_track {
+      .marquee_wrap:not([data-state]) .marquee_track {
         animation-name: none;
-      }
-
-      .marquee_wrap[data-state="playing"] .marquee_track {
-        animation-name: marquee;
-        animation-duration: var(--_duration) !important;
       }
     }
   }

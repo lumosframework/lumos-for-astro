@@ -1,6 +1,7 @@
 /* Design tokens */
 :root {
   /* Swatches */
+  /* stylelint-disable color-no-hex -- swatches are where raw colours live */
   --light-100: #ffffff;
   --light-200: #ebebeb;
   --light-300: #d9d9d9;
@@ -8,6 +9,7 @@
   --dark-800: #2f2b2d;
   --dark-900: #1f1d1e;
   --brand-500: #c6fb50;
+  /* stylelint-enable color-no-hex */
   --brand-text: var(--dark-900);
 
   /* Typography primitives */
@@ -241,7 +243,7 @@
   --background-3: var(--light-300);
   --background-skeleton: color-mix(in lab, currentcolor 10%, transparent);
   --text: var(--dark-900);
-  --text-2: color-mix(in lab, currentcolor 60%, transparent);
+  --text-2: color-mix(in lab, currentcolor 66%, transparent);
   --border: color-mix(in lab, var(--text) 20%, transparent);
   --heading-accent: color-mix(in srgb, var(--brand-500), black 20%);
 
@@ -312,9 +314,9 @@
   --background-3: color-mix(in lab, var(--background) 80%, var(--text));
   --background-skeleton: color-mix(in lab, currentcolor 10%, transparent);
   --text: var(--brand-text);
-  --text-2: color-mix(in lab, currentcolor 60%, transparent);
+  --text-2: color-mix(in lab, currentcolor 66%, transparent);
   --border: color-mix(in lab, var(--text) 20%, transparent);
-  --heading-accent: color-mix(in srgb, var(--text), white 20%);
+  --heading-accent: color-mix(in srgb, var(--text), var(--light-100) 20%);
 
   --selection-background: var(--text);
   --selection-text: var(--background);
@@ -469,13 +471,15 @@ select:has(option[value=""]:checked) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not([data-allow-motion]),
   ::before,
   ::after {
+    /* stylelint-disable declaration-no-important -- reduced motion must beat every component */
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    /* stylelint-enable declaration-no-important */
   }
 }
 

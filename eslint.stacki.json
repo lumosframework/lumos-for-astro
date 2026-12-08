@@ -1,0 +1,57 @@
+{
+  "rules": {
+    "astro/jsx-a11y/alt-text": "warn",
+    "astro/jsx-a11y/anchor-has-content": "warn",
+    "astro/jsx-a11y/anchor-is-valid": "warn",
+    "astro/jsx-a11y/heading-has-content": "warn",
+    "astro/jsx-a11y/iframe-has-title": "warn",
+    "astro/jsx-a11y/tabindex-no-positive": "warn",
+    "astro/jsx-a11y/aria-props": "warn",
+    "astro/jsx-a11y/aria-role": "warn",
+    "astro/jsx-a11y/role-has-required-aria-props": "warn",
+    "astro/jsx-a11y/no-autofocus": "warn",
+    "astro/jsx-a11y/html-has-lang": "warn",
+    "astro/jsx-a11y/lang": "warn",
+    "astro/jsx-a11y/no-aria-hidden-on-focusable": "warn",
+    "astro/jsx-a11y/label-has-associated-control": "warn",
+    "astro/jsx-a11y/media-has-caption": "warn",
+    "astro/jsx-a11y/no-redundant-roles": "warn",
+    "astro/jsx-a11y/no-noninteractive-tabindex": "warn",
+    "astro/jsx-a11y/click-events-have-key-events": "warn",
+    "astro/jsx-a11y/no-distracting-elements": "warn",
+    "astro/jsx-a11y/scope": "warn",
+    "astro/no-set-html-directive": "warn",
+    "astro/no-conflict-set-directives": "error",
+    "no-alert": "warn",
+    "no-debugger": "warn",
+    "no-eval": "error",
+    "no-console": "warn",
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "JSXText[value=/^\\s*(?:lorem|heading|subheading|placeholder|example)\\s*$|\\b(?:lorem\\s+ipsum|ipsum\\s+dolor|dolor\\s+sit\\s+amet|button\\s+text|text\\s+alongside|your\\s+text\\s+here|sample\\s+text|body\\s+text|link\\s+text|title\\s+goes\\s+here|example\\s+text|heading\\s+text|paragraph\\s+text|add\\s+your\\s+text|text\\s+goes\\s+here)\\b/i]:not(JSXElement[openingElement.name.name=/^(?:code|pre|kbd|samp|script|style|title|textarea|option)$/] > JSXText)",
+        "message": "Placeholder text: replace it with the real copy."
+      },
+      {
+        "selector": "JSXAttribute[name.name=/^(?:alt|title|aria-label|aria-description|value)$|text|title|heading|label|description|content|eyebrow|caption|copy|body|subtitle|tagline|summary|quote|.name$/i] > Literal[value=/^\\s*(?:lorem|heading|subheading|placeholder|example)\\s*$/i]",
+        "message": "Placeholder text: replace it with the real copy."
+      },
+      {
+        "selector": "JSXAttribute[name.name!=/^(?:placeholder|class|className|class:list|id|style|href|src|srcset|slot|name|for|type|rel|target|role)$/] > Literal[value=/\\b(?:lorem\\s+ipsum|ipsum\\s+dolor|dolor\\s+sit\\s+amet|button\\s+text|text\\s+alongside|your\\s+text\\s+here|sample\\s+text|body\\s+text|link\\s+text|title\\s+goes\\s+here|example\\s+text|heading\\s+text|paragraph\\s+text|add\\s+your\\s+text|text\\s+goes\\s+here)\\b/i]",
+        "message": "Placeholder text: replace it with the real copy."
+      },
+      {
+        "selector": "Literal[value=/\\b(?:lorem\\s+ipsum|ipsum\\s+dolor|dolor\\s+sit\\s+amet|button\\s+text|text\\s+alongside|your\\s+text\\s+here|sample\\s+text|body\\s+text|link\\s+text|title\\s+goes\\s+here|example\\s+text|heading\\s+text|paragraph\\s+text|add\\s+your\\s+text|text\\s+goes\\s+here)\\b/i]:not(JSXAttribute > Literal)",
+        "message": "Placeholder text: replace it with the real copy."
+      },
+      {
+        "selector": "TemplateElement[value.raw=/\\b(?:lorem\\s+ipsum|ipsum\\s+dolor|dolor\\s+sit\\s+amet|button\\s+text|text\\s+alongside|your\\s+text\\s+here|sample\\s+text|body\\s+text|link\\s+text|title\\s+goes\\s+here|example\\s+text|heading\\s+text|paragraph\\s+text|add\\s+your\\s+text|text\\s+goes\\s+here)\\b/i]",
+        "message": "Placeholder text: replace it with the real copy."
+      },
+      {
+        "selector": "JSXAttribute[name.name='src'] > Literal[value=/(?:^|\\x2f)[^\\x2f?#]*placeholder[^\\x2f?#]*(?:[?#]|$)|^(?:https?:)?\\x2f\\x2f(?:[\\w-]+\\.)*(?:placehold\\.co|placeholder\\.com|picsum\\.photos|placekitten\\.com|dummyimage\\.com|fakeimg\\.pl|loremflickr\\.com|source\\.unsplash\\.com)(?:[\\x2f:?#]|$)/i]",
+        "message": "Placeholder image: replace it with the real picture."
+      }
+    ]
+  }
+}

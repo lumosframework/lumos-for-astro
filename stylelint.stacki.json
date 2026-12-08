@@ -1,0 +1,128 @@
+{
+  "plugins": [
+    "stylelint-declaration-strict-value"
+  ],
+  "ignoreFiles": [
+    ".astro/**",
+    "dist/**",
+    "node_modules/**",
+    ".stacki/**",
+    ".vercel/**",
+    ".netlify/**",
+    ".output/**"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "**/*.astro",
+        "**/*.html"
+      ],
+      "customSyntax": "postcss-html"
+    }
+  ],
+  "defaultSeverity": "warning",
+  "rules": {
+    "color-no-hex": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "function-disallowed-list": [
+      [
+        "rgb",
+        "rgba",
+        "hsl",
+        "hsla",
+        "hwb",
+        "lab",
+        "lch",
+        "oklab",
+        "oklch"
+      ],
+      {
+        "severity": "warning"
+      }
+    ],
+    "color-named": [
+      "never",
+      {
+        "ignore": [
+          "inside-function"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "scale-unlimited/declaration-strict-value": [
+      [
+        "/^(margin|padding|gap|row-gap|column-gap)/i",
+        "/^(font-size|line-height|letter-spacing|border-radius)$/i"
+      ],
+      {
+        "ignoreValues": [
+          "0",
+          "auto",
+          "inherit",
+          "initial",
+          "unset",
+          "none",
+          "normal",
+          "100%",
+          "1",
+          "1px",
+          "-1px",
+          "/^-?(\\d+\\.?\\d*|\\.\\d+)em$/i",
+          "/^-?(0+\\.?0*|\\.0+)[a-z%]*$/i"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(?!--|(border|outline)(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-width)?$)/i": [
+          "/(^|[\\s,(*\\/+])(?!-?1px(?![\\w.-]))[-+]?(\\d*\\.)?\\d+px(?![\\w-])/i"
+        ]
+      },
+      {
+        "severity": "warning",
+        "message": "px stays in variables (1px is fine)"
+      }
+    ],
+    "declaration-no-important": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "declaration-block-no-duplicate-properties": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "no-duplicate-selectors": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "selector-max-id": [
+      0,
+      {
+        "severity": "warning"
+      }
+    ],
+    "font-family-no-missing-generic-family-keyword": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "max-nesting-depth": [
+      5,
+      {
+        "severity": "warning"
+      }
+    ]
+  }
+}

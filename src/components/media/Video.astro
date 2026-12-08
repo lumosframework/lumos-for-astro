@@ -14,6 +14,8 @@ type Head = Omit<
   src?: string;
   /** Poster image URL. */
   poster?: string;
+  /** Captions file URL (`.vtt`). Host it on this site, such as `/captions.vtt`. */
+  captions?: string;
 };
 
 type Tail = {
@@ -56,6 +58,7 @@ const {
   render = true,
   src,
   poster,
+  captions,
   variant = "16-9",
   ratio,
   loop = true,
@@ -88,6 +91,7 @@ if (import.meta.env.DEV && render) {
 const isCustom = variant === "custom";
 ---
 
+{/* eslint-disable astro/jsx-a11y/media-has-caption -- muted by default; the captions prop adds the track */}
 {render && src && (
   <video
     src={src}
@@ -104,5 +108,9 @@ const isCustom = variant === "custom";
     muted={muted}
     playsinline
     {...rest}
-  />
+  >
+    {captions && (
+      <track kind="captions" src={captions} label="Captions" default />
+    )}
+  </video>
 )}
