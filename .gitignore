@@ -4,6 +4,9 @@ dist/
 # generated types
 .astro/
 
+# Lighthouse CI results
+.lighthouseci/
+
 # dependencies
 node_modules/
 

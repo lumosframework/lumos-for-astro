@@ -39,8 +39,6 @@ import check from "@/assets/icons/check.svg";
 const heading = "We build things that help people work smarter";
 const text =
   "We build things that help people work smarter, move faster, and grow further.";
-const lorem =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
 ---
 
 <Layout
@@ -63,7 +61,12 @@ const lorem =
           <Paragraph>Some text</Paragraph>
         </Dropdown>
       </ButtonWrapper>
-      <Img src={lumos_background} slot="column2" />
+      <Img
+        src={lumos_background}
+        slot="column2"
+        loading="eager"
+        fetchPriority="high"
+      />
     </ContentWrapper>
   </Section>
   <!-- stack centered -->
@@ -689,6 +692,7 @@ const lorem =
       <Paragraph maxWidth={36}>{text}</Paragraph>
       <Video
         src="https://timothyricks.us.getafile.online/background-video"
+        muted
         slot="column2"
       />
     </ContentWrapper>
