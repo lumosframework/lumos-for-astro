@@ -1,3 +1,4 @@
+import lumos from "./eslint.lumos.mjs";
 import stackiAudits from "./eslint.stacki.mjs";
 
 // Project overrides live here: Stacki rewrites eslint.stacki.json and eslint.stacki.mjs.
@@ -5,6 +6,15 @@ export default [
   ...stackiAudits,
   // Command-line scripts, which print to the console on purpose.
   { ignores: [".agents/**", ".github/**", "packages/**"] },
+  // Lumos's own rules stay here: Stacki would look for them in an npm package.
+  {
+    files: ["**/*.astro"],
+    plugins: { lumos },
+    rules: {
+      "lumos/style-global-or-inline": "warn",
+      "lumos/global-style-layer": "warn",
+    },
+  },
   {
     rules: {
       // Components warn in development about props that output nothing.

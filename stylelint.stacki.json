@@ -1,7 +1,6 @@
 {
   "plugins": [
-    "stylelint-declaration-strict-value",
-    "./stylelint.lumos.mjs"
+    "stylelint-declaration-strict-value"
   ],
   "ignoreFiles": [
     ".astro/**",
@@ -21,9 +20,8 @@
       "customSyntax": "postcss-html"
     }
   ],
-  "defaultSeverity": "warning",
   "rules": {
-    "color-no-hex": [
+    "lumos/no-hex-outside-swatches": [
       true,
       {
         "severity": "warning"
@@ -86,6 +84,12 @@
       }
     ],
     "lumos/border-width-variable": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "lumos/theme-color-not-swatch": [
       true,
       {
         "severity": "warning"
