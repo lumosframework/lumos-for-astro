@@ -10,6 +10,25 @@
         "emphasis"
       ]
     },
+    "src/components/form/Choice.astro": {
+      "split": [
+        "variant",
+        "checked"
+      ]
+    },
+    "src/components/form/Fieldset.astro": {
+      "split": [
+        "variant",
+        "legendStyle"
+      ]
+    },
+    "src/components/form/Select.astro": {
+      "frames": {
+        "": {
+          "width": 500
+        }
+      }
+    },
     "src/components/item/Card.astro": {
       "frames": {
         "": {
@@ -38,8 +57,45 @@
         }
       }
     },
+    "src/components/media/Icon.astro": {
+      "frames": {
+        "variant=full-width": {
+          "width": 400,
+          "height": 400
+        }
+      }
+    },
+    "src/components/media/Img.astro": {
+      "split": []
+    },
+    "src/components/typography/Paragraph.astro": {
+      "frames": {
+        "": {
+          "width": 1600
+        }
+      }
+    },
     "src/components/wrapper/ContentWrapper.astro": {
+      "frames": {
+        "": {
+          "width": 1800
+        }
+      },
       "arrange": "column"
+    }
+  },
+  "levelLayouts": {
+    "src/components/form/Fieldset.astro": {
+      "*canvas": "column"
+    },
+    "src/components/form/Select.astro": {
+      "*canvas": "wrap"
+    },
+    "src/components/typography/Heading.astro": {
+      "*canvas": "column"
+    },
+    "src/components/typography/Paragraph.astro": {
+      "*canvas": "column"
     }
   }
 }
