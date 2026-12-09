@@ -18,7 +18,6 @@
     "astro/jsx-a11y/no-redundant-roles": "warn",
     "astro/jsx-a11y/no-noninteractive-tabindex": "warn",
     "astro/jsx-a11y/click-events-have-key-events": "warn",
-    "astro/jsx-a11y/no-distracting-elements": "warn",
     "astro/jsx-a11y/scope": "warn",
     "astro/no-set-html-directive": "warn",
     "astro/no-conflict-set-directives": "error",

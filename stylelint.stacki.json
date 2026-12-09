@@ -95,6 +95,24 @@
         "severity": "warning"
       }
     ],
+    "lumos/no-library-selectors": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "lumos/grid-breakpoints": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "lumos/font-from-variable": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
     "declaration-no-important": [
       true,
       {
