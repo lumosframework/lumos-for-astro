@@ -7,7 +7,19 @@
 //   `:root` or a theme block may read a swatch.
 // - no-hex-outside-swatches: hex belongs in a variable declared in `:root`, so
 //   base.css needs no disable comments (Stacki would show them as headings).
+// - no-library-selectors: your own CSS never targets a library component.
+// - grid-breakpoints: `@media` widths are the ones Grid declares.
+// - font-from-variable: font family and weight come from variables.
+import { readdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import stylelint from "stylelint";
+
+// Stylelint's own selector parser, found from where Stylelint is installed.
+const selectorParser = createRequire(import.meta.resolve("stylelint"))(
+  "postcss-selector-parser",
+);
 
 const { createPlugin, utils } = stylelint;
 
@@ -15,6 +27,103 @@ const REM = "lumos/rem-instead-of-px";
 const BORDER = "lumos/border-width-variable";
 const SWATCH = "lumos/theme-color-not-swatch";
 const HEX = "lumos/no-hex-outside-swatches";
+const LIBRARY = "lumos/no-library-selectors";
+const BREAKPOINT = "lumos/grid-breakpoints";
+const FONT = "lumos/font-from-variable";
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
+// The components Lumos ships. Any other file in `src/components`, `src/pages`
+// or `src/layouts` is your own.
+const libraryFiles = new Set(
+  `Button form/Choice form/Fieldset form/Form form/Input form/Range form/Select
+  form/Textarea global/Footer global/Nav global/NavLink global/SkipLink
+  interactive/Accordion interactive/AccordionItem interactive/Dropdown
+  interactive/Marquee interactive/Modal interactive/Slider interactive/TabLink
+  interactive/Tabs item/Card media/Icon media/Img media/Overlay media/Video
+  typography/Eyebrow typography/Heading typography/Paragraph
+  typography/RichText utility/BaseHead utility/FormattedDate
+  wrapper/ButtonWrapper wrapper/ContentWrapper wrapper/Grid wrapper/Section`
+    .split(/\s+/)
+    .map((name) => `src/components/${name}.astro`),
+);
+
+const isOwnFile = (root) => {
+  const file = root.source?.input?.file;
+  if (!file) return false;
+  const relative = path.relative(projectRoot, file).split(path.sep).join("/");
+  return (
+    /^src\/(components|pages|layouts)\//.test(relative) &&
+    !libraryFiles.has(relative)
+  );
+};
+
+const read = (file) => {
+  try {
+    return readFileSync(path.join(projectRoot, file), "utf8");
+  } catch {
+    return "";
+  }
+};
+
+const classNames = (css) =>
+  Array.from(
+    css.replace(ignored, " ").matchAll(/\.([a-z_][\w-]*)/gi),
+    (match) => match[1],
+  );
+
+// Read once per linted file, so an edit to the library is picked up.
+const cache = new WeakMap();
+const projectClasses = (result) => {
+  if (cache.has(result.stylelint)) return cache.get(result.stylelint);
+
+  let styles = [];
+  try {
+    styles = readdirSync(path.join(projectRoot, "src/styles"));
+  } catch {
+    // No global stylesheets, so no global classes.
+  }
+  const global = new Map(
+    styles
+      .filter((name) => name.endsWith(".css"))
+      .map((name) => [name, classNames(read(`src/styles/${name}`))]),
+  );
+
+  // Utilities and pattern classes are for you to use.
+  const shared = new Set([
+    ...(global.get("utilities.css") ?? []),
+    ...(global.get("base.css") ?? []),
+    "margin-trim",
+  ]);
+
+  // A library class is one a library component puts on its markup, or a
+  // `family_part` its styles name.
+  const library = new Set();
+  for (const file of libraryFiles) {
+    const source = read(file);
+    const markup = source.replace(/<style[\s\S]*?<\/style>/g, "");
+    const written = markup.matchAll(
+      /(?:\bclass="|class:list=\{\[\s*"|const classes = \[\s*")([^"{}]*)"/g,
+    );
+    for (const [, value] of written) {
+      for (const name of value.split(/\s+/)) library.add(name);
+    }
+    for (const [, css] of source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) {
+      for (const name of classNames(css)) {
+        if (name.includes("_")) library.add(name);
+      }
+    }
+  }
+  for (const name of [...library]) {
+    if (!name || shared.has(name) || /^(text-style|theme)-/.test(name)) {
+      library.delete(name);
+    }
+  }
+
+  const found = { library };
+  cache.set(result.stylelint, found);
+  return found;
+};
 
 // Text that only looks like a length: comments, strings and unquoted URLs.
 const ignored =
@@ -70,6 +179,10 @@ const remRule = (enabled) => (root, result) => {
 
   // A border width is left to the border rule, so it is only reported once.
   const borderRuleOn = Boolean(result.stylelint.config?.rules?.[BORDER]?.[0]);
+  // So is a media query width that is not a breakpoint.
+  const breakpoints = result.stylelint.config?.rules?.[BREAKPOINT]?.[0]
+    ? gridBreakpoints()
+    : new Set();
 
   root.walk((node) => {
     const text =
@@ -78,7 +191,10 @@ const remRule = (enabled) => (root, result) => {
         : node.type === "atrule"
           ? node.params
           : "";
-    const covered = borderRuleOn ? literalWidths(node).flatMap(pixels) : [];
+    const covered = [
+      ...(borderRuleOn ? literalWidths(node).flatMap(pixels) : []),
+      ...offBreakpoints(node, breakpoints).flatMap(pixels),
+    ];
     const found = pixels(text).filter((value) => !covered.includes(value));
     if (found.length === 0) return;
 
@@ -190,6 +306,162 @@ const hexRule = (enabled) => (root, result) => {
   });
 };
 
+// Every class in your own CSS.
+const selectorClasses = (selector) => {
+  const found = [];
+  const visit = (node) => {
+    node.walkClasses((part) => found.push({ name: part.value }));
+  };
+  try {
+    selectorParser()
+      .astSync(selector)
+      .each((node) => visit(node));
+  } catch {
+    // A selector the parser cannot read is left to Stylelint's syntax checks.
+  }
+  return found;
+};
+
+const walkSelectors = (root, report) =>
+  root.walkRules((node) => {
+    if (/keyframes$/i.test(node.parent.name ?? "")) return;
+    report(node);
+  });
+
+const libraryMessages = utils.ruleMessages(LIBRARY, {
+  rejected: (found) =>
+    `Restyling a Lumos component from your own CSS (${found}). Use a variant or a utility class, or style plain HTML with your own class`,
+});
+
+const libraryRule = (enabled) => (root, result) => {
+  if (!enabled || !isOwnFile(root)) return;
+  const { library } = projectClasses(result);
+
+  walkSelectors(root, (node) => {
+    const found = selectorClasses(node.selector)
+      .filter(({ name }) => library.has(name))
+      .map(({ name }) => `.${name}`);
+    if (found.length === 0) return;
+
+    utils.report({
+      ruleName: LIBRARY,
+      result,
+      node,
+      message: libraryMessages.rejected(list(found)),
+    });
+  });
+};
+
+// Widths in rem, so `48em` and `768px` match a `48rem` breakpoint.
+const inRem = (value) =>
+  parseFloat(value) / (value.toLowerCase().endsWith("px") ? 16 : 1);
+
+// The widths a `@media` prelude tests, as written.
+const mediaWidths = (params) =>
+  (params.match(/\([^()]*(?:\([^()]*\)[^()]*)*\)/g) ?? [])
+    .filter((condition) =>
+      /(?<![\w-])((min|max)-)?width(?![\w-])/i.test(condition),
+    )
+    .flatMap(
+      (condition) =>
+        condition.match(/(?<![\w.-])(\d*\.)?\d+(rem|em|px)/gi) ?? [],
+    )
+    // The 1px in `calc(48rem - 1px)` is not a breakpoint.
+    .filter((value) => !/^(0*\.)?[01]px$/i.test(value));
+
+// Grid is the one place the breakpoints are declared.
+const gridBreakpoints = () =>
+  new Set(
+    Array.from(
+      read("src/components/wrapper/Grid.astro").matchAll(/@media([^{]+)\{/g),
+      (match) => mediaWidths(match[1]),
+    )
+      .flat()
+      .map(inRem),
+  );
+
+const offBreakpoints = (node, breakpoints) =>
+  node.type === "atrule" &&
+  node.name.toLowerCase() === "media" &&
+  breakpoints.size > 0
+    ? mediaWidths(node.params).filter((value) => !breakpoints.has(inRem(value)))
+    : [];
+
+const breakpointMessages = utils.ruleMessages(BREAKPOINT, {
+  rejected: (found, allowed) =>
+    `Unusual screen-size breakpoint (${found}). Use one of Grid's: ${allowed}`,
+});
+
+const breakpointRule = (enabled) => (root, result) => {
+  if (!enabled) return;
+  const breakpoints = gridBreakpoints();
+  const allowed = [...breakpoints]
+    .sort((a, b) => a - b)
+    .map((value) => `${value}rem`)
+    .join(", ");
+
+  root.walkAtRules((node) => {
+    const found = offBreakpoints(node, breakpoints);
+    if (found.length === 0) return;
+
+    utils.report({
+      ruleName: BREAKPOINT,
+      result,
+      node,
+      message: breakpointMessages.rejected(list(found), allowed),
+    });
+  });
+};
+
+const globalKeyword = /^(inherit|initial|unset|revert|revert-layer)$/i;
+
+const isTypedFont = (property, value) => {
+  const text = value.replace(/\s*!important$/i, "").trim();
+  if (globalKeyword.test(text)) return false;
+  if (property === "font-family") return !/^var\(/i.test(text);
+  if (property === "font-weight") return !/var\(/i.test(text);
+  // The `font` shorthand ends in the family, and may carry a weight.
+  let depth = 0;
+  let end = 0;
+  for (; end < text.length; end += 1) {
+    if (text[end] === "(") depth += 1;
+    if (text[end] === ")") depth -= 1;
+    if (text[end] === "," && depth === 0) break;
+  }
+  const written = parts(text.slice(0, end));
+  return (
+    !/^var\(/i.test(written.at(-1) ?? "") ||
+    written.some((part) => /^(bold|bolder|lighter|\d{1,4})$/i.test(part))
+  );
+};
+
+const fontMessages = utils.ruleMessages(FONT, {
+  rejected: (property, found) =>
+    `Font or weight typed by hand (${property}: ${found}). Use a variable, such as ${
+      property === "font-weight"
+        ? "var(--primary-bold)"
+        : "var(--primary-family)"
+    }, or a text-style class`,
+});
+
+const fontRule = (enabled) => (root, result) => {
+  if (!enabled) return;
+
+  root.walkDecls(/^font(-family|-weight)?$/i, (node) => {
+    // `@font-face` is where a font gets its name and weight.
+    if (node.parent.name?.toLowerCase() === "font-face") return;
+    const property = node.prop.toLowerCase();
+    if (!isTypedFont(property, node.value)) return;
+
+    utils.report({
+      ruleName: FONT,
+      result,
+      node,
+      message: fontMessages.rejected(property, node.value),
+    });
+  });
+};
+
 remRule.ruleName = REM;
 remRule.messages = remMessages;
 borderRule.ruleName = BORDER;
@@ -198,10 +470,19 @@ swatchRule.ruleName = SWATCH;
 swatchRule.messages = swatchMessages;
 hexRule.ruleName = HEX;
 hexRule.messages = hexMessages;
+libraryRule.ruleName = LIBRARY;
+libraryRule.messages = libraryMessages;
+breakpointRule.ruleName = BREAKPOINT;
+breakpointRule.messages = breakpointMessages;
+fontRule.ruleName = FONT;
+fontRule.messages = fontMessages;
 
 export default [
   createPlugin(REM, remRule),
   createPlugin(BORDER, borderRule),
   createPlugin(SWATCH, swatchRule),
   createPlugin(HEX, hexRule),
+  createPlugin(LIBRARY, libraryRule),
+  createPlugin(BREAKPOINT, breakpointRule),
+  createPlugin(FONT, fontRule),
 ];
