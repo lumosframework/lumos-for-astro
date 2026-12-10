@@ -288,7 +288,7 @@ selectors cannot see it, so it stacks with the one the heading already applies
 the moment a paragraph follows.
 
 Which makes this variable work, not component work — do it in the same step as
-the colours, before anything is compared.
+the colors, before anything is compared.
 
 ### And the wrappers those margins needed
 
@@ -331,7 +331,7 @@ the old layout model reassembled inside the new component, from a div that was
 correctly deleted.
 
 **A hand-built Webflow site gets none of this.** With no `u-` prefix there is
-no lookup, only judgement about what a div was for — and judgement belongs
+no lookup, only judgment about what a div was for — and judgment belongs
 after the baseline proves what the div did. Bring those across as they are and
 convert them in pass 2.
 
@@ -354,7 +354,7 @@ a missing font changes every measurement and makes the later diffs meaningless.
 Images move too. The export ships an `images/` folder and rewrites `src` and
 `srcset` to point at it; keep those paths working. What each image becomes is a
 pass-2 decision — a plain `<img>` becomes `Media/Img` and moves to
-`src/assets` for optimisation, while a CMS-bound image stays a URL until pass 3
+`src/assets` for optimization, while a CMS-bound image stays a URL until pass 3
 binds it. Anything still served from `cdn.prod.website-files.com` is a file
 that never came across, and it stops working when the Webflow site does.
 
@@ -366,7 +366,7 @@ of nested divs: `dot-grid_wrap`, `dot-grid_contain`, `dot-grid_layout`,
 `dot-grid_row`, `dot-grid_circle_wrap`. That is one component, and it is a
 component whether or not this framework ships something like it.
 
-**The work-list is not a judgement call — the splitter prints it:**
+**The work-list is not a judgment call — the splitter prints it:**
 
 ```bash
 node .agents/skills/lumos-import-webflow/split-css.mjs export/css/site.webflow.css
@@ -416,7 +416,7 @@ just made or in one the framework ships:
 **Naming.** Drop Webflow's structural suffix from the root class —
 `dot-grid_wrap` is `DotGrid.astro` — and leave the inner class names as they
 are, so the rules transfer untouched. Then pick the folder by what the block
-does: `Media/` for a graphic, `Interactive/` for anything with behaviour,
+does: `Media/` for a graphic, `Interactive/` for anything with behavior,
 `Item/` for a block that repeats over content, `Wrapper/` for layout only,
 `Global/` for chrome. A decorative graphic built from real elements that has to
 scale as one piece is `/lumos-scaling-graphic`.
@@ -467,7 +467,7 @@ already matches, what differs, what the site has and this framework does not,
 and what cannot be mapped by name. The differing list prints paste-ready, with
 references already renamed.
 
-On a real site that list is short — brand colours, a font family, a nav height,
+On a real site that list is short — brand colors, a font family, a nav height,
 a tightened letter-spacing — because the two systems ship the same defaults.
 **Port it before swapping a single component.** Do it after and every swap
 lands at the framework's values instead of the site's, and each one looks like
@@ -486,7 +486,7 @@ Writes a rename script, longest names first so shorter ones cannot truncate
 them. Run it over the component styles and stylesheets, rebuild, and diff
 before going further.
 
-Theme colours live in the `.theme-*` blocks, not `:root`. A site with dark
+Theme colors live in the `.theme-*` blocks, not `:root`. A site with dark
 sections has a value for each.
 
 ## Then the classes
@@ -722,9 +722,9 @@ Do not expect to find them: a Lumos for Webflow site builds its own, so the
 carousel is Swiper and the nav is custom markup.
 
 **Third-party libraries come across as they are.** Swiper, GSAP, Three.js and
-Lenis are the site's behaviour, not Webflow's, and swapping Swiper for
+Lenis are the site's behavior, not Webflow's, and swapping Swiper for
 `Interactive/Slider` changes how the site moves. Install them, keep the
-initialisation code with the component that needs it, and only replace a
+initialization code with the component that needs it, and only replace a
 library where its markup was Webflow's own widget.
 
 **Styles that came with a section — how it was set in Webflow decides.**
@@ -750,7 +750,7 @@ rebuilt: hovers, fades and scroll reveals in CSS or with an
 `IntersectionObserver`; timelines and scrub-linked animation watched on the
 live site, described, and confirmed as worth the effort before anyone starts.
 When the last Webflow widget is gone, so is `webflow.js` — and nothing else
-about the site's behaviour should have changed.
+about the site's behavior should have changed.
 
 **Later pages will need variants the homepage never used** — a button style,
 a layout arrangement, a section theme. Add them to the component as they come

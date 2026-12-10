@@ -1,12 +1,12 @@
 ---
 name: lumos-scaling-graphic
-description: Build a graphic that scales as one piece like an image, but is made of real elements so its parts can be swapped, recoloured or animated. Use when a design has an illustration, diagram, device mockup, badge or composed visual that must hold its proportions at any width while staying editable markup rather than a flat asset.
+description: Build a graphic that scales as one piece like an image, but is made of real elements so its parts can be swapped, recolored or animated. Use when a design has an illustration, diagram, device mockup, badge or composed visual that must hold its proportions at any width while staying editable markup rather than a flat asset.
 ---
 
 # Graphics that scale like an image
 
 An illustration exported as a PNG scales perfectly and can't be touched. The
-same illustration built as divs can be recoloured, swapped and animated, but
+same illustration built as divs can be recolored, swapped and animated, but
 falls apart when it scales — text reflows, padding stays put, corners stop
 matching. This gets both: one artboard that scales as a unit, made of real
 elements.
@@ -76,7 +76,7 @@ add a nested container when a part genuinely needs to scale to its own box.
   does not scale would break the picture.
 - **Images inside** are `width: 100%; height: 100%; object-fit: cover` in a
   `cqw`-sized box, so swapping one changes nothing else.
-- **Animate transforms and colours**, not layout. The proportions are the point;
+- **Animate transforms and colors**, not layout. The proportions are the point;
   moving a part with `translate` in `cqw` keeps it in the artboard's terms.
 
 ## When not to use it
@@ -92,5 +92,5 @@ it with `max(0.875rem, 3cqw)` and accept that the layout shifts a little.
 disappears. Use `--border-width` and let that one thing not scale.
 
 **Anything that is really an image.** If nothing inside will ever be swapped,
-recoloured or animated, export the asset and use `<Img>`. This costs markup and
+recolored or animated, export the asset and use `<Img>`. This costs markup and
 attention; it should buy something.

@@ -397,7 +397,7 @@ if (lumos.length) {
 
 const libs = Object.entries(report.libraries);
 if (libs.length) {
-  console.log("\nLIBRARIES — behaviour that does not come across on its own");
+  console.log("\nLIBRARIES — behavior that does not come across on its own");
   for (const [lib, pages] of libs.sort((a, b) => b[1].size - a[1].size)) {
     console.log(`  ${lib.padEnd(12)} on ${String(pages.size).padStart(3)} page(s)`);
   }

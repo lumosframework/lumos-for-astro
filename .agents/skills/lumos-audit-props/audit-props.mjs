@@ -7,7 +7,7 @@
  * Neither breaks a build, both are felt every time someone types `<` and reads
  * the autocomplete.
  *
- * Nothing here is rewritten — the fixes are judgement calls about wording and
+ * Nothing here is rewritten — the fixes are judgment calls about wording and
  * intent. This reports, and the skill decides.
  *
  * Usage: node audit-props.mjs [src/components] [--json]

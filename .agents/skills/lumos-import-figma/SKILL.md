@@ -75,7 +75,7 @@ the report has to say which is which.
 
    The script does the arithmetic because there is a lot of it and it is easy
    to get quietly wrong: forty values, each measured against twenty fluid token
-   pairs, plus RGB distance for every colour. It reads the tokens out of
+   pairs, plus RGB distance for every color. It reads the tokens out of
    `base.css` rather than carrying a copy, so it cannot drift from the system.
 
    ```json
@@ -89,10 +89,10 @@ the report has to say which is which.
    }
    ```
 
-   Add `"on": "#1F1D1E"` and `"sizePx"` to a colour and the script also reports
+   Add `"on": "#1F1D1E"` and `"sizePx"` to a color and the script also reports
    its WCAG contrast, using the large-text bar of 3:1 at 24px and above. These
    are flagged, never blocking — a decorative label may fail deliberately — but
-   an unreadable body colour is usually the design being messy rather than a
+   an unreadable body color is usually the design being messy rather than a
    decision, so raise it with the other questions.
 
    `letter` takes either `px` with its `sizePx`, or `pct`. Add `"token": "name"`
