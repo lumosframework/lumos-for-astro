@@ -32,7 +32,7 @@ if (!webflowCss) {
 /** Every custom property declared at the top level of :root. */
 function readVars(text, { everywhere = false } = {}) {
   const out = new Map();
-  /* This framework declares theme colours in .theme-* blocks rather than
+  /* This framework declares theme colors in .theme-* blocks rather than
      :root, so reading only the first block loses half the tokens. */
   const root = text.match(/:root\s*\{([\s\S]*?)\n\}/);
   const body = everywhere || !root ? text : root[1];

@@ -13,7 +13,7 @@ other:
 2. **Nothing is left on old conventions.** Renamed props renamed, moved
    components moved, retired patterns retired.
 
-Keeping their work by leaving it alone fails the second. Modernising by
+Keeping their work by leaving it alone fails the second. Modernizing by
 overwriting fails the first. The way through is a three-way merge — what they
 started from, what they have now, what ships today — and the discipline to ask
 rather than guess when those three disagree.
@@ -108,11 +108,11 @@ that you did. Taking latest wholesale destroys a record with no other source.
 ### 5. Merge `base.css` rather than replacing it
 
 Global CSS is the file most likely to be in the fourth pile: the framework adds
-tokens, the user changes brand colours and fonts. Merge it three ways, token by
+tokens, the user changes brand colors and fonts. Merge it three ways, token by
 token, and hold to two rules:
 
 - A token the user changed keeps their value, even when the framework changed
-  the default. Their brand colour is not a stale default.
+  the default. Their brand color is not a stale default.
 - A token the framework added arrives with the framework's value, placed in its
   own section — not appended to the end.
 
@@ -147,7 +147,7 @@ migration that was missed.
 
 **Check the Astro pairing while you are already here.** Astro is the site's own
 dependency, not the framework's — Lumos is scaffolded in, not installed — so an
-upgrade is the natural moment to look, not a licence to force one. Compare the
+upgrade is the natural moment to look, not a license to force one. Compare the
 site's `astro` against the release being merged in; if the site is behind on a
 major, say so in the report and let its owner decide.
 

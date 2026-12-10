@@ -19,7 +19,7 @@ node .agents/skills/lumos-audit-props/audit-props.mjs
 ```
 
 Reports and exits non-zero when it finds something; it never rewrites a file.
-Every fix is a judgement about wording or intent, and belongs to a person.
+Every fix is a judgment about wording or intent, and belongs to a person.
 
 ## What it checks
 

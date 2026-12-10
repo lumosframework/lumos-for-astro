@@ -42,7 +42,7 @@ system already in place:
 - **Media** — `Img`, `Video`, `Icon`, `Overlay`
 - **Chrome** — `Nav`, `Footer`, `SkipLink`, `BaseHead`, `FormattedDate`
 
-Styles are organised into four cascade layers, so components override shared
+Styles are organized into four cascade layers, so components override shared
 patterns and utilities override components without specificity fights. Four
 themes — light, dark, brand and invert — redeclare the same custom properties,
 so anything nested inside one picks up the right colors on its own.

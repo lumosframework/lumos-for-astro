@@ -17,7 +17,7 @@
  * read off that frame is the token's MAX. The min is derived from the ratio
  * of whichever existing token is closest in size, and reported as a guess.
  *
- * Reports only. Placing tokens in the right section of base.css is a judgement
+ * Reports only. Placing tokens in the right section of base.css is a judgment
  * call about what a value means, so it stays with whoever is reading the design.
  *
  * Usage
@@ -94,7 +94,7 @@ function readTokens(css) {
   }
 
   /* Swatches that some theme uses as --text. A muted version of one of these
-     is nearly always currentcolor in this system, not a fixed colour. */
+     is nearly always currentcolor in this system, not a fixed color. */
   const textSwatches = new Set();
   for (const m of css.matchAll(/--text:\s*var\((--[a-z0-9-]+)\)/g)) textSwatches.add(m[1]);
 

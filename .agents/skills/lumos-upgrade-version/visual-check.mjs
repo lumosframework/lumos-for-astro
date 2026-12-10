@@ -31,7 +31,7 @@ const WIDTHS = [
   { name: "desktop", w: 1440, h: 3200 },
   { name: "mobile", w: 390, h: 3200 },
 ];
-/* Antialiasing and font rasterisation wobble by a channel or two between
+/* Antialiasing and font rasterization wobble by a channel or two between
    runs. Anything under this is noise, not a change. */
 const CHANNEL_TOLERANCE = 8;
 /* Below this share of changed pixels a page is called unchanged. */
