@@ -33,6 +33,8 @@ type Base = Omit<
   position?: string;
   /** Fit without cropping and remove the skeleton tint. */
   transparent?: boolean;
+  /** Fill the parent's box, cropped to cover it. The parent needs a size and `position: relative`. */
+  fill?: boolean;
   /** Loading behavior. */
   loading?: "lazy" | "eager";
   /** Fetch priority. */
@@ -74,6 +76,7 @@ const {
   sizes,
   quality = "high",
   transparent = false,
+  fill = false,
   loading = "lazy",
   fetchPriority = "auto",
   class: className,
@@ -200,6 +203,7 @@ const classes = [
   "image",
   variant === "densities" && "densities",
   transparent && "transparent",
+  fill && "fill",
   className,
 ];
 
