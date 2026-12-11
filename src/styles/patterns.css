@@ -52,6 +52,7 @@
 
 .image {
   background-color: var(--background-skeleton);
+  object-position: var(--_position, 50% 50%);
 
   &.densities {
     width: auto;
