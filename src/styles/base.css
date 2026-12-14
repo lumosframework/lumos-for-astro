@@ -401,6 +401,7 @@ img {
 
 button {
   background-color: transparent;
+  color: inherit;
   text-align: inherit;
   text-transform: inherit;
   padding: 0;
