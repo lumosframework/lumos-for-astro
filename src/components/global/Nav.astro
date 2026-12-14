@@ -82,6 +82,11 @@ const { render = true, navOverlap = false } = Astro.props;
       }
     });
 
+    nav.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && !nav.contains(next)) setOpen(false);
+    });
+
     document.addEventListener("click", (event) => {
       const target = event.target;
       if (!nav.classList.contains("open") || !(target instanceof Node)) return;
