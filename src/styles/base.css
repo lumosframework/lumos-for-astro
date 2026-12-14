@@ -452,6 +452,10 @@ select:has(option[value=""]:checked) {
   color: color-mix(in lab, currentcolor 60%, transparent);
 }
 
+html {
+  scroll-padding-top: var(--nav-height);
+}
+
 :target {
   scroll-margin-block: 2rem;
 }
