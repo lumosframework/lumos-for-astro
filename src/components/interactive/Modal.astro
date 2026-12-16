@@ -65,6 +65,8 @@ if (import.meta.env.DEV && render && content && !id) {
 )}
 
 <script>
+  const exitsInTopLayer = CSS.supports("overlay", "auto");
+
   for (const modal of document.querySelectorAll<HTMLDialogElement>(
     ".modal_wrap",
   )) {
@@ -77,9 +79,31 @@ if (import.meta.env.DEV && render && content && !id) {
       modal.dispatchEvent(new CustomEvent("modal-open", { bubbles: true }));
     };
 
-    modal.addEventListener("close", () =>
-      modal.dispatchEvent(new CustomEvent("modal-close", { bubbles: true })),
-    );
+    const close = () => {
+      if (!modal.open || modal.hasAttribute("data-closing")) return;
+      if (exitsInTopLayer) {
+        modal.close();
+        return;
+      }
+      modal.setAttribute("data-closing", "");
+      Promise.allSettled(
+        modal
+          .getAnimations({ subtree: true })
+          .filter((animation) => animation instanceof CSSTransition)
+          .map((animation) => animation.finished),
+      ).then(() => modal.close());
+    };
+
+    modal.addEventListener("cancel", (event) => {
+      if (exitsInTopLayer) return;
+      event.preventDefault();
+      close();
+    });
+
+    modal.addEventListener("close", () => {
+      modal.removeAttribute("data-closing");
+      modal.dispatchEvent(new CustomEvent("modal-close", { bubbles: true }));
+    });
 
     let fromBackdrop = false;
 
@@ -90,8 +114,8 @@ if (import.meta.env.DEV && render && content && !id) {
     modal.addEventListener("click", (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      if (target.closest("[data-modal-close]")) modal.close();
-      else if (fromBackdrop && target === modal) modal.close();
+      if (target.closest("[data-modal-close]")) close();
+      else if (fromBackdrop && target === modal) close();
       fromBackdrop = false;
     });
 
@@ -150,6 +174,10 @@ if (import.meta.env.DEV && render && content && !id) {
           overlay var(--open-duration) allow-discrete;
       }
 
+      &[data-closing] {
+        transition: none;
+      }
+
       .stacki-designer &.preview,
       &.stacki-opened {
         display: flex;
@@ -165,7 +193,7 @@ if (import.meta.env.DEV && render && content && !id) {
         transition: opacity var(--_leaving) var(--open-ease);
       }
 
-      &[open]::backdrop {
+      &[open]:where(:not([data-closing]))::backdrop {
         opacity: 1;
         transition: opacity var(--open-duration) var(--open-ease);
       }
@@ -220,7 +248,7 @@ if (import.meta.env.DEV && render && content && !id) {
         border-radius: 0;
       }
 
-      .modal_wrap:is([open], .stacki-opened) &,
+      .modal_wrap:is([open], .stacki-opened):where(:not([data-closing])) &,
       .stacki-designer .modal_wrap.preview & {
         opacity: 1;
         translate: 0 0;
@@ -266,7 +294,7 @@ if (import.meta.env.DEV && render && content && !id) {
         align-content: center;
       }
 
-      .modal_wrap:is([open], .stacki-opened) &,
+      .modal_wrap:is([open], .stacki-opened):where(:not([data-closing])) &,
       .stacki-designer .modal_wrap.preview & {
         translate: 0 0;
         transition: translate var(--open-duration) var(--open-ease);

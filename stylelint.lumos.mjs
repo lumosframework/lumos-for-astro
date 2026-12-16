@@ -101,7 +101,12 @@ const projectClasses = (result) => {
   const library = new Set();
   for (const file of libraryFiles) {
     const source = read(file);
-    const markup = source.replace(/<style[\s\S]*?<\/style>/g, "");
+    // Repeat until nothing is left to remove, so a nested `<style` can't survive.
+    let markup = source;
+    for (let before = ""; before !== markup;) {
+      before = markup;
+      markup = markup.replace(/<style[\s\S]*?<\/style>/g, "");
+    }
     const written = markup.matchAll(
       /(?:\bclass="|class:list=\{\[\s*"|const classes = \[\s*")([^"{}]*)"/g,
     );
@@ -232,8 +237,37 @@ const borderRule = (enabled) => (root, result) => {
 const swatch = /var\(\s*(--(?:light|dark|brand)(?:-[\w-]+)?)(?![\w-])/g;
 
 // `:root`, `.theme-*` and `[data-theme]`, alone or combined, with nothing else.
-const themeSelector =
-  /^(?:(?:&|:root|html|\.theme-[\w-]+|\[data-theme[^\]]*\])\s*[>+~]?\s*)+$/i;
+// Scanned by hand rather than with one regex: repeating a group around
+// optional whitespace backtracks exponentially on hostile input.
+const themeAtom = /&|:root|html|\.theme-[\w-]+/iy;
+const themeBracket = /\[data-theme/iy;
+const themeSpace = /\s*/y;
+const themeSelector = {
+  test: (selector) => {
+    const skipSpace = (at) => {
+      themeSpace.lastIndex = at;
+      themeSpace.exec(selector);
+      return themeSpace.lastIndex;
+    };
+    let at = 0;
+    for (;;) {
+      themeAtom.lastIndex = at;
+      themeBracket.lastIndex = at;
+      if (themeAtom.test(selector)) {
+        at = themeAtom.lastIndex;
+      } else if (themeBracket.test(selector)) {
+        const close = selector.indexOf("]", themeBracket.lastIndex);
+        if (close === -1) return false;
+        at = close + 1;
+      } else {
+        return false;
+      }
+      at = skipSpace(at);
+      if (">+~".includes(selector[at] ?? "x")) at = skipSpace(at + 1);
+      if (at === selector.length) return true;
+    }
+  },
+};
 
 const inThemeBlock = (node) => {
   for (let parent = node.parent; parent; parent = parent.parent) {
