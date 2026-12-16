@@ -3,6 +3,7 @@ import { Image, imageConfig } from "astro:assets";
 import type { LocalImageProps, RemoteImageProps } from "astro:assets";
 import { isRemoteAllowed } from "astro/assets/utils";
 import type { HTMLAttributes } from "astro/types";
+import { mergeStyle } from "@/utils/style.ts";
 
 type ImageVariant = "full-width" | "constrained" | "densities";
 
@@ -28,8 +29,12 @@ type Base = Omit<
    * @min 1
    * @int */
   height?: number;
+  /** Which part of the image stays visible when it is cropped: any CSS `object-position` value, such as `right bottom` or `60% 60%`. */
+  position?: string;
   /** Fit without cropping and remove the skeleton tint. */
   transparent?: boolean;
+  /** Fill the parent's box, cropped to cover it. The parent needs a size and `position: relative`. */
+  fill?: boolean;
   /** Loading behavior. */
   loading?: "lazy" | "eager";
   /** Fetch priority. */
@@ -67,12 +72,15 @@ const {
   variant = "full-width",
   width,
   height,
+  position,
   sizes,
   quality = "high",
   transparent = false,
+  fill = false,
   loading = "lazy",
   fetchPriority = "auto",
   class: className,
+  style,
   ...attrs
 } = Astro.props as AllProps;
 
@@ -195,8 +203,11 @@ const classes = [
   "image",
   variant === "densities" && "densities",
   transparent && "transparent",
+  fill && "fill",
   className,
 ];
+
+const imageStyle = mergeStyle(position && `--_position: ${position}`, style);
 
 const shared = {
   src,
@@ -208,6 +219,7 @@ const shared = {
   ...sizing,
   ...srcset,
   ...attrs,
+  style: imageStyle,
   "class:list": classes,
 } as unknown as LocalImageProps | RemoteImageProps;
 ---
@@ -220,6 +232,7 @@ const shared = {
       {...{ alt, width, height, loading }}
       fetchpriority={fetchPriority === "auto" ? undefined : fetchPriority}
       {...attrs}
+      style={imageStyle}
       class:list={classes}
     />
   ) : (
