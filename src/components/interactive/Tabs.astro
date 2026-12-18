@@ -111,7 +111,6 @@ const panels = await slotContent(Astro.slots);
 
 <script>
   const INTERVAL = 6000;
-  const SLIDE = 500;
 
   for (const tabs of document.querySelectorAll<HTMLElement>(".tabs_wrap")) {
     const links = [...tabs.querySelectorAll<HTMLButtonElement>(".tabs_link")];
@@ -181,10 +180,9 @@ const panels = await slotContent(Astro.slots);
         tabs.dataset.moved = "";
         const leaving = panels[current];
         leaving.classList.add("is-leaving");
-        window.setTimeout(
-          () => leaving.classList.remove("is-leaving"),
-          SLIDE + 50,
-        );
+        void Promise.allSettled(
+          leaving.getAnimations().map((animation) => animation.finished),
+        ).then(() => leaving.classList.remove("is-leaving"));
       }
 
       links.forEach((link, i) => {
